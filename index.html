@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmFresh Ghana - Integrated Agricultural Supply Chain System (IASCS) Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>FarmFresh IASCS</span>
+                </div>
+                <div class="tagline">Integrated Agricultural Supply Chain System</div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Demo User</span>
+                    <span class="user-role">Store Manager</span>
+                </div>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="inventory">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory Management</span>
+                </li>
+                <li class="nav-item" data-page="procurement">
+                    <i class="fas fa-tractor"></i>
+                    <span>Procurement</span>
+                </li>
+                <li class="nav-item" data-page="sales">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Sales & POS</span>
+                </li>
+                <li class="nav-item" data-page="traceability">
+                    <i class="fas fa-search"></i>
+                    <span>Traceability</span>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="nav-item" data-page="farmers">
+                    <i class="fas fa-users"></i>
+                    <span>Farmer Network</span>
+                </li>
+            </ul>
+            
+            <div class="system-status">
+                <div class="status-indicator">
+                    <div class="status-dot online"></div>
+                    <span>System Online</span>
+                </div>
+                <div class="last-sync">
+                    <i class="fas fa-sync"></i>
+                    <span>Last sync: <span id="lastSyncTime">Just now</span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard (Default View) -->
+            <section id="dashboard" class="page active">
+                <div class="page-header">
+                    <h1><i class="fas fa-tachometer-alt"></i> Operations Dashboard</h1>
+                    <div class="date-range">
+                        <span>Today: <span id="currentDate"></span></span>
+                    </div>
+                </div>
+                
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Total Inventory Value</h3>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="metric-value">GHS 12,450</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> 8.5% from yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Items Expiring Soon</h3>
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-value warning">18 items</div>
+                        <div class="metric-detail">Value: GHS 850</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Today's Sales</h3>
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="metric-value">GHS 3,250</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% from yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Shrinkage (This Week)</h3>
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <div class="metric-value danger">GHS 420</div>
+                        <div class="metric-change negative">
+                            <i class="fas fa-arrow-down"></i> 15% improvement
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inventory Overview -->
+                <div class="section">
+                    <h2><i class="fas fa-boxes"></i> Inventory Overview</h2>
+                    <div class="inventory-summary">
+                        <div class="summary-card">
+                            <h4>Fruits</h4>
+                            <div class="summary-value">245 kg</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Vegetables</h4>
+                            <div class="summary-value">180 kg</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Dairy</h4>
+                            <div class="summary-value">85 units</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Bakery</h4>
+                            <div class="summary-value">120 units</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activities -->
+                <div class="section">
+                    <h2><i class="fas fa-history"></i> Recent Activities</h2>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="activity-details">
+                                <span class="activity-text">Sale completed for Order #7892</span>
+                                <span class="activity-time">10:25 AM</span>
+                            </div>
+                            <span class="activity-amount">+GHS 245</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="activity-details">
+                                <span class="activity-text">New shipment received from Farmer Kofi</span>
+                                <span class="activity-time">9:15 AM</span>
+                            </div>
+                            <span class="activity-amount">+50 kg Tomatoes</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <span class="activity-text">Expiry alert: 10kg Bananas expiring tomorrow</span>
+                                <span class="activity-time">8:45 AM</span>
+                            </div>
+                            <span class="activity-amount warning">Alert</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Management Page -->
+            <section id="inventory" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-boxes"></i> Inventory Management</h1>
+                    <button class="btn btn-primary" id="addInventoryBtn">
+                        <i class="fas fa-plus"></i> Add New Stock
+                    </button>
+                </div>
+                
+                <!-- Inventory Controls -->
+                <div class="controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="inventorySearch" placeholder="Search inventory...">
+                    </div>
+                    <div class="filter-options">
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="dairy">Dairy</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="fresh">Fresh</option>
+                            <option value="expiring">Expiring Soon</option>
+                            <option value="low">Low Stock</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Inventory Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Batch ID</th>
+                                <th>Quantity</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Inventory items will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Expiry Management -->
+                <div class="section">
+                    <h2><i class="fas fa-clock"></i> Expiry Management</h2>
+                    <div class="expiry-alerts" id="expiryAlerts">
+                        <!-- Expiry alerts will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Procurement Page -->
+            <section id="procurement" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-tractor"></i> Procurement Management</h1>
+                    <button class="btn btn-success" id="newProcurementBtn">
+                        <i class="fas fa-plus-circle"></i> New Procurement
+                    </button>
+                </div>
+                
+                <!-- Procurement Form -->
+                <div class="form-container" id="procurementForm" style="display: none;">
+                    <h3>Record New Procurement</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="farmerSelect">Select Farmer</label>
+                            <select id="farmerSelect">
+                                <option value="">Choose farmer...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productSelect">Product</label>
+                            <select id="productSelect">
+                                <option value="">Choose product...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity (kg/units)</label>
+                            <input type="number" id="quantity" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Price per Unit (GHS)</label>
+                            <input type="number" id="price" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="quality">Quality Grade</label>
+                            <select id="quality">
+                                <option value="A">Grade A</option>
+                                <option value="B">Grade B</option>
+                                <option value="C">Grade C</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" id="cancelProcurement">Cancel</button>
+                        <button class="btn btn-primary" id="saveProcurement">Save Procurement</button>
+                    </div>
+                </div>
+                
+                <!-- Recent Procurements -->
+                <div class="section">
+                    <h2><i class="fas fa-history"></i> Recent Procurements</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Farmer</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price/Unit</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="procurementTableBody">
+                                <!-- Procurement records will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sales & POS Page -->
+            <section id="sales" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-shopping-cart"></i> Point of Sale (POS)</h1>
+                    <div class="pos-controls">
+                        <button class="btn btn-success" id="newSaleBtn">
+                            <i class="fas fa-receipt"></i> New Sale
+                        </button>
+                        <button class="btn btn-secondary" id="printReceiptBtn">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- POS Interface -->
+                <div class="pos-interface">
+                    <div class="pos-left">
+                        <div class="product-grid" id="productGrid">
+                            <!-- Product buttons will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="pos-right">
+                        <div class="cart-section">
+                            <h3>Current Sale</h3>
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be populated here -->
+                            </div>
+                            <div class="cart-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">GHS 0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Discount:</span>
+                                    <span id="discount">GHS 0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="total">GHS 0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-section">
+                                <h4>Payment Method</h4>
+                                <div class="payment-methods">
+                                    <button class="payment-btn active" data-method="cash">
+                                        <i class="fas fa-money-bill"></i> Cash
+                                    </button>
+                                    <button class="payment-btn" data-method="mobile">
+                                        <i class="fas fa-mobile-alt"></i> Mobile Money
+                                    </button>
+                                    <button class="payment-btn" data-method="card">
+                                        <i class="fas fa-credit-card"></i> Card
+                                    </button>
+                                </div>
+                                
+                                <div class="payment-input">
+                                    <input type="number" id="amountPaid" placeholder="Amount Paid" min="0">
+                                    <button class="btn btn-primary" id="completeSaleBtn">
+                                        <i class="fas fa-check-circle"></i> Complete Sale
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Traceability Page -->
+            <section id="traceability" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-search"></i> Product Traceability</h1>
+                    <div class="trace-search">
+                        <input type="text" id="traceSearch" placeholder="Enter Batch ID or Product Name...">
+                        <button class="btn btn-primary" id="traceSearchBtn">
+                            <i class="fas fa-search"></i> Trace
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="traceability-view" id="traceabilityView">
+                    <!-- Traceability information will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section id="analytics" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-line"></i> Analytics & Reports</h1>
+                    <div class="report-controls">
+                        <select id="reportPeriod">
+                            <option value="today">Today</option>
+                            <option value="week" selected>This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                        </select>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Sales Trend</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Top Selling Products</h3>
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Inventory Turnover</h3>
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Shrinkage Analysis</h3>
+                        <canvas id="shrinkageChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Farmer Network Page -->
+            <section id="farmers" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-users"></i> Farmer Network Management</h1>
+                    <button class="btn btn-primary" id="addFarmerBtn">
+                        <i class="fas fa-user-plus"></i> Add New Farmer
+                    </button>
+                </div>
+                
+                <div class="farmers-grid" id="farmersGrid">
+                    <!-- Farmer cards will be populated here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Notifications Panel -->
+        <div class="notifications-panel">
+            <div class="notifications-header">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <span class="badge" id="notificationCount">3</span>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <!-- Notifications will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
